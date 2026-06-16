@@ -1,0 +1,22 @@
+/src
+ ├── /app
+ │    ├── /shop                 # Product listing (Advanced Filtering)
+ │    │    └── /[slug]          # Individual Product Page (PDP)
+ │    ├── /about                # Scientific commitment & Facility
+ │    ├── /quality              # Manufacturing standards
+ │    ├── /certificates         # Interactive COA & HPLC/MS tests
+ │    ├── /blog                 # SEO content & Research techniques
+ │    ├── /checkout             # Frictionless minimal checkout
+ │    ├── /account              # Dashboard, Orders, Tracking
+ │    ├── layout.tsx            # Global sticky nav, Footer, Cart Provider
+ │    └── page.tsx              # Homepage
+ ├── /components
+ │    ├── /ui                   # Reusable buttons, inputs, modals, skeletons
+ │    ├── /product              # Product card, Gallery, Quick View, Sticky ATC
+ │    ├── /layout               # Header, Footer, TrustBar, MobileMenu
+ │    ├── /checkout             # Progress indicator, Summary, Secure forms
+ │    └── /animations           # ScrollReveal, HoverCard, ParticleBackground
+ ├── /lib
+ │    ├── seo.ts                # Schema markup generators
+ │    └── utils.ts              # Tailwind merge, currency formatter
+ └── /types                     # TypeScript interfaces (Product, COA, Cart)

@@ -1,0 +1,40 @@
+'use client'
+import { motion } from 'framer-motion'
+import Link from 'next/link'
+
+export default function Hero() {
+  return (
+    <section className="relative w-full min-h-[85vh] bg-background overflow-hidden flex items-center">
+      {/* Abstract Lab Background Graphic */}
+      <div className="absolute inset-0 z-0 opacity-10 bg-[url('/scientific-grid.svg')] bg-cover" />
+      
+      <div className="container mx-auto px-6 lg:px-12 relative z-10 flex flex-col md:flex-row items-center">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="md:w-1/2"
+        >
+          <span className="text-secondary font-semibold tracking-wider uppercase text-sm mb-4 block">
+            Purity • Precision • Innovation
+          </span>
+          <h1 className="text-5xl md:text-7xl font-bold text-dark leading-tight mb-6 tracking-tight">
+            Advancing Scientific <br/>
+            <span className="text-primary">Research Through Precision</span>
+          </h1>
+          <p className="text-lg text-gray-600 mb-8 max-w-lg leading-relaxed">
+            Premium laboratory-grade compounds backed by rigorous quality standards, batch-specific HPLC/MS testing, and uncompromising purity.
+          </p>
+          <div className="flex space-x-4">
+            <Link href="/shop" className="bg-primary text-white px-8 py-4 rounded-md shadow-premium hover:bg-primary/90 transition-all font-medium">
+              Shop Products
+            </Link>
+            <Link href="/quality" className="bg-surface text-dark px-8 py-4 rounded-md hover:bg-gray-200 transition-all font-medium border border-gray-200">
+              View Testing Process
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}

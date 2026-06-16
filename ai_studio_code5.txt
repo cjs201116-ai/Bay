@@ -1,0 +1,35 @@
+// app/shop/[slug]/page.tsx
+export async function generateMetadata({ params }): Promise<Metadata> {
+  const product = await getProduct(params.slug)
+  
+  return {
+    title: `${product.name} ${product.size}mg | Premium Research Peptide`,
+    description: `Buy high-purity ${product.name} for laboratory research. Independently tested with guaranteed >99% purity. View batch COAs.`,
+    alternates: { canonical: `/shop/${params.slug}` }
+  }
+}
+
+// Inside the Page Component:
+const jsonLd = {
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": product.name,
+  "image": product.imageUrl,
+  "description": product.description,
+  "brand": { "@type": "Brand", "name": "YourBrand" },
+  "offers": {
+    "@type": "Offer",
+    "url": `https://yourbrand.com/shop/${product.slug}`,
+    "priceCurrency": "USD",
+    "price": product.price,
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+
+return (
+  <section>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    {/* Product Page UI */}
+  </section>
+)
